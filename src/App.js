@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+
+import Clock from './Clock';
+import ProfessionSelector from './ProfessionSelector';
+import JobMenu from './JobMenu';
+import jobsData from './data';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const professions = Object.keys(jobsData);
+
+    const [selectedJob, setSelectedJob] = useState(professions[0]);
+
+    return (
+        <div style={{ padding: '20px' }}>
+            <h1>Лабораторная работа №2</h1>
+
+            <hr />
+
+            <h1>Задание 1</h1>
+
+            <Clock format='24' timezone='+3:00' />
+            <Clock format='12' timezone='-4:00' />
+            <Clock />
+
+            <hr />
+
+            <h1>Задание 2</h1>
+
+            <ProfessionSelector
+                professions={professions}
+                selectedJob={selectedJob}
+                onSelect={setSelectedJob}
+            />
+
+            <JobMenu links={jobsData[selectedJob]} />
+        </div>
+    );
 }
 
 export default App;
